@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0D0C">
+<title>Dendrite: study anywhere, understand everything</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0D0C;--sf:#171513;--ln:#2a2622;--tx:#ECE7DF;--mu:#8f877c;--ac:#b5e266;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);overflow-x:clip;background:var(--bg)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 1.0625rem/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:0}
+p{margin:0;color:var(--mu);max-width:46ch}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;background:var(--tx);color:var(--bg);font-weight:500;padding:.8rem 1.5rem;border-radius:999px;transition:background .2s}
+.btn:hover{background:#fff}
+.lnk{color:var(--mu);padding:.8rem .4rem;transition:color .2s}.lnk:hover{color:var(--tx)}
+header{position:fixed;inset:0 0 auto 0;z-index:20;padding:calc(14px + env(safe-area-inset-top,0px)) 0 14px;background:linear-gradient(var(--bg),rgba(14,13,12,0));}
+header .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font:700 1.25rem "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+header nav{display:flex;align-items:center;gap:.6rem}header .btn{padding:.5rem 1.1rem;font-size:.95rem}
+/* hero */
+.sec{padding:140px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--ln);border-radius:999px;padding:.25rem .8rem;font-size:.85rem;color:var(--mu);transition:all .4s}
+.chip.on{border-color:var(--ac);color:var(--tx);background:rgba(181,226,102,.09)}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--ac);border-radius:50%;color:var(--ac);font:500 .9rem "DM Sans",sans-serif;margin-bottom:1rem}
+#orbit{height:560vh;position:relative}
+.hero{position:absolute;inset:0;z-index:5;display:flex;align-items:center;padding:96px 0 56px}
+.hero .wrap{width:100%;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.7rem)}
+.hero p{margin:1.4rem 0 2rem;font-size:1.15rem}
+.panel{height:420px;display:flex;flex-direction:column;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:22px;box-shadow:0 0 90px -30px rgba(181,226,102,.3);will-change:transform}
+.ptitle{display:flex;justify-content:space-between;align-items:center;font:500 1.05rem "Bricolage Grotesque",sans-serif;margin-bottom:16px}
+.ptitle small{color:var(--mu);font:400 .8rem "DM Sans",sans-serif}
+.nw{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;margin-top:16px;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.notes li{color:var(--tx);line-height:1.45;font-size:.95rem}
+.notes em{display:block;font-style:normal;font-size:.76rem;color:var(--ac);margin-top:2px}
+.caret::after{content:"";display:inline-block;width:2px;height:1em;background:var(--ac);margin-left:2px;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.thr,.orb,.wall,.cap,.pn{position:absolute;pointer-events:none}
+.thr{inset:0;width:100%;height:100%;z-index:2}
+.orb{left:50%;top:44%;z-index:3}
+.wall{inset:-6% -4%;z-index:1;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;opacity:0}
+.wc{display:flex;flex-direction:column;gap:14px;animation:dr 16s ease-in-out infinite alternate}
+.wc:nth-child(even){margin-top:-12%;animation-duration:21s}
+@keyframes dr{to{transform:translateY(-8%)}}
+.cap{left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom,0px));z-index:6;text-align:center;opacity:0;padding:0 24px}
+.cap h2{font-size:clamp(1.4rem,2.6vw,2.2rem)}
+.cap p{margin:.5rem auto 0}.cap b{color:var(--tx);font-weight:500}
+.pn{inset:0;z-index:7;display:grid;place-items:center;text-align:center;opacity:0;padding:0 24px}
+.pn h2{font-size:clamp(2.6rem,9vw,8rem);line-height:.98;text-shadow:0 4px 50px #0E0D0C,0 0 20px #0E0D0C}
+.pn h2 span{display:block;color:#b9b2a6}
+.res{width:var(--w,200px);background:#1a1816;border:1px solid var(--ln);border-radius:12px;overflow:hidden;font-size:.64rem;color:var(--mu);box-shadow:0 12px 40px -12px #000}
+.res.o{position:absolute;left:0;top:0;opacity:0;--w:210px;will-change:transform}
+.wall .res{width:100%}
+.bar{display:flex;gap:4px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--ln);white-space:nowrap;overflow:hidden}
+.bar i{width:6px;height:6px;border-radius:50%;background:#3a352f;flex:none}.bar span{margin-left:6px}
+.bd{height:112px;padding:10px;position:relative;overflow:hidden}
+.ln{display:block;height:5px;border-radius:3px;background:#34302b;margin:8px 0}.ln.s{width:60%}.ln.h{background:var(--ac);opacity:.6}
+.hd{display:block;height:9px;width:75%;border-radius:3px;background:#cfc8bc;margin-bottom:12px}
+.bd.v{background:linear-gradient(135deg,#26331a,#14131a);display:grid;place-items:center}
+.play{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16);position:relative}
+.play::after{content:"";position:absolute;left:14px;top:10px;border-left:11px solid #ECE7DF;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.prog{position:absolute;left:10px;right:10px;bottom:10px;height:3px;background:#3a352f}.prog::after{content:"";display:block;width:38%;height:3px;background:var(--ac)}
+.bd.p,.bd.t{background:#e6e1d6}.bd.p .ln,.bd.t .ln{background:#b8b2a5}.bd.p .ln.h{background:#b5e266;opacity:1}
+.bd.a{background:#141312}.bd.a .ln{background:#2f2b27}
+.bd.s{background:#1f2a1c}.bd.s .hd{background:var(--ac);width:55%}.bd.s .bl{padding-left:12px}
+.bd.w{background:#d8d0bd;padding:6px}.bd.w svg{width:100%;height:100%}
+.bd.t em{display:block;color:#2a2622;font:italic 500 1.05rem "Bricolage Grotesque",serif;margin:4px 0 14px}
+@media(max-width:820px){.hero{align-items:flex-start;padding:84px 0 24px}.hero .wrap{grid-template-columns:1fr;gap:22px}.hero h1{font-size:2.1rem}.hero p{font-size:1rem;margin:1rem 0 1.4rem}.panel{height:270px;padding:16px}.res.o{--w:128px}.bd{height:76px}.wall{grid-template-columns:repeat(3,1fr)}.wc:nth-child(n+4){display:none}.sec{padding:90px 0}}
+/* pointers */
+.glow{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(55% 60% at 72% 50%,rgba(181,226,102,.2),transparent 70%),radial-gradient(40% 45% at 15% 15%,rgba(240,160,190,.07),transparent 70%)}
+.panel{box-shadow:0 0 130px -10px rgba(181,226,102,.42),0 0 0 1px rgba(181,226,102,.08)}
+#hnotes{display:grid;gap:12px}
+.nt{border:1px solid var(--ln);border-radius:14px;background:rgba(255,255,255,.015);padding:14px 16px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tg{font:400 .7rem "DM Mono",monospace;padding:.15rem .6rem;border-radius:999px;background:rgba(240,160,190,.16);color:#f2b5cd}
+.tg.m{background:rgba(150,220,190,.15);color:#9fdcc4}.tg.l{background:rgba(181,226,102,.16);color:#c3e87a}
+.nt h4{margin:0 0 6px;font:700 1.05rem "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;color:var(--tx)}
+.nt ul{margin:0;padding-left:1.1rem;color:#cfc8bc;font-size:.82rem;line-height:1.45}.nt li{margin:3px 0}
+.nt li.hl{background:rgba(181,226,102,.12);border-radius:4px;margin-left:-4px;padding-left:4px}
+.nt .ex{margin-top:6px;font-size:.82rem;color:#cfc8bc}.nt .ex b{color:var(--tx)}
+.nt .ft{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:.72rem}
+.nt .ft i{font:normal .7rem "DM Mono",monospace;border:1px solid var(--ln);border-radius:999px;padding:.1rem .6rem;color:var(--mu);white-space:nowrap}
+.nt .ft u{color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:2px 0 8px}.pm b{background:#cfc9bb;color:#2a2622;font:500 .75rem "DM Sans",sans-serif;text-align:center;padding:5px;border-radius:3px}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+#pts{height:760vh;position:relative;border-top:1px solid var(--ln)}
+.scene{position:absolute;inset:0;display:flex;align-items:center;opacity:0;pointer-events:none;padding:88px 0 40px;z-index:5}
+.scene .wrap{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.scene.on{pointer-events:auto}
+.scene h3{font-size:clamp(2rem,4vw,3.2rem)}.scene p{margin-top:1.1rem}
+.vis{position:relative;height:420px}
+.win{position:absolute;left:50%;top:50%;--w:250px;opacity:0;will-change:transform}
+.mnote{position:absolute;left:50%;top:50%;width:min(330px,92%);opacity:0;background:var(--sf);box-shadow:0 0 80px -20px rgba(181,226,102,.35)}
+.mote{position:absolute;left:0;top:0;width:150px;height:140px;z-index:8;opacity:0;pointer-events:none;will-change:transform}
+.mb{position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,#dcf48a,#b3de58 55%,#86b843);box-shadow:0 0 60px rgba(181,226,102,.4),inset 0 -10px 20px rgba(80,120,20,.25);border-radius:42% 58% 63% 37%/45% 40% 60% 55%;animation:mo 8s ease-in-out infinite}
+.mote.think .mb{animation-duration:1.4s}
+@keyframes mo{50%{border-radius:62% 38% 40% 60%/58% 62% 38% 42%;transform:rotate(14deg) scale(1.06)}}
+.e{position:absolute;top:44%;left:34%;width:9%;height:18%;border-radius:50%;background:#14202a;animation:bk 5s infinite;transition:transform .3s}
+.e::after{content:"";position:absolute;left:25%;top:14%;width:36%;height:30%;border-radius:50%;background:#fff}.e.r{left:58%}
+.ck{position:absolute;top:64%;left:24%;width:13%;height:9%;border-radius:50%;background:rgba(255,160,90,.45);filter:blur(2px)}.ck.r{left:63%}
+@keyframes bk{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.mote.rest .e{animation:none;transform:scaleY(.12)}
+.slot{position:relative;width:150px;height:140px;margin:0 auto}.slot.sm{width:44px;height:41px;margin:0;flex:none}
+.bub{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);width:max-content;max-width:min(330px,80vw);text-align:center;background:#f6f4ec;color:#232018;border-radius:16px;padding:.55rem 1rem;font-size:.9rem;line-height:1.35;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.bub::after{content:"";position:absolute;left:50%;top:100%;border:7px solid transparent;border-top-color:#f6f4ec;transform:translateX(-50%)}
+.ctl{display:flex;gap:10px;margin-top:1.6rem}
+.ctl button{font:500 .95rem "DM Sans",sans-serif;color:var(--tx);background:transparent;border:1px solid var(--ln);border-radius:999px;padding:.6rem 1.3rem;cursor:pointer;transition:border-color .2s}.ctl button:hover{border-color:var(--ac)}
+.ask{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:22px;display:grid;gap:14px;align-content:start}
+.q{color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:.7rem 1rem;min-height:3rem;font-size:.95rem}
+.ans{display:flex;gap:14px;align-items:flex-start}
+.at{color:var(--tx);font-size:.95rem;line-height:1.55;min-height:4.4rem}.at span{border-radius:4px;transition:background .5s;padding:0 2px}.at.hl span{background:rgba(181,226,102,.22)}
+.tb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;opacity:0;transition:opacity .4s}.tb.on{opacity:1}
+.tb b{font:500 .78rem "DM Sans",sans-serif;border:1px solid var(--ln);border-radius:999px;padding:.3rem .8rem;color:var(--mu);transition:all .3s}.tb b.p{border-color:var(--ac);color:var(--tx);background:rgba(181,226,102,.12)}
+.an{font-size:.8rem;color:#f2b5cd;opacity:0;transition:opacity .4s}.an.on{opacity:1}
+#added{opacity:0;transform:translateY(10px);transition:all .6s}#added.on{opacity:1;transform:none}
+.msvg{position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0}
+.msvg text{fill:var(--tx);font:500 13px "DM Sans",sans-serif;text-anchor:middle}
+.fin{position:absolute;left:0;right:0;top:50%;z-index:9;text-align:center;opacity:0;pointer-events:none;padding:0 24px}
+.fin h2{font-size:clamp(2.2rem,6vw,4.6rem)}
+@media(max-width:820px){.scene{align-items:flex-start;padding-top:80px}.scene .wrap{grid-template-columns:1fr;gap:16px}.scene h3{font-size:1.7rem}.vis{height:300px}.win{--w:170px}.slot{width:110px;height:103px}.ask{padding:16px}.ctl{margin-top:1rem}}
+/* feedback + faq */
+.fb{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.fb div{border:1px dashed var(--ln);border-radius:14px;padding:22px;color:var(--mu);min-height:150px}
+.fb b{display:block;font-weight:500;color:var(--ac);font-size:.8rem;margin-bottom:.6rem}
+.faq{max-width:760px}
+.faq h2,.fbh{font-size:clamp(2rem,4vw,3rem)}
+details{border-bottom:1px solid var(--ln);padding:1.1rem 0}
+summary{cursor:pointer;color:var(--tx);list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mu);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:.7rem}
+.end{text-align:center;padding:140px 0 100px}
+.end h2{font-size:clamp(2.4rem,6vw,4.4rem)}
+.end .row{margin-top:2rem;display:flex;gap:.8rem;justify-content:center;align-items:center}
+footer{padding:28px 0 40px;color:var(--mu);font-size:.9rem;border-top:1px solid var(--ln)}
+@media(max-width:820px){
+.hero .wrap,.cont .wrap,.pt .wrap{grid-template-columns:1fr;gap:36px}
+.sec{padding:90px 0}.pt{padding:80px 0}.fb{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#top">Dendrite</a><nav><a class="lnk" href="#login">Log in</a><a class="btn" href="#try">Try Dendrite</a></nav></div></header>
+<main id="top">
+<section id="orbit" aria-label="Dendrite turns your sources into one set of notes"><div class="stage">
+ <div class="glow" id="glow"></div>
+ <div class="wall" id="wall" aria-hidden="true"></div>
+ <svg class="thr" id="thr" aria-hidden="true"></svg>
+ <div class="orb" id="orb" aria-hidden="true"></div>
+ <div class="hero"><div class="wrap">
+  <div id="hx">
+   <h1>Your sources, finally working together.</h1>
+   <p>Dendrite turns what you read, watch and hear into one set of notes and a mind map that grows with every session.</p>
+   <a class="btn" href="#try">Try Dendrite</a> <a class="lnk" href="#login">Log in</a>
+  </div>
+  <div class="panel" id="panel" aria-label="Sample notes forming from several sources">
+   <div class="ptitle">Dendrite notes <small>sample session</small></div>
+   <div class="nw"><div id="hnotes"></div></div>
+  </div>
+ </div></div>
+ <div class="cap" id="cap"><h2>One thread through every channel you study on.</h2><p><b id="cnt">0</b> of 6 sources in this session</p></div>
+ <div class="pn" id="pn"><h2>Study anywhere,<span>understand everything.</span></h2></div>
+</div></section>
+
+<section id="pts" aria-label="What Dendrite does"><div class="stage">
+ <svg class="msvg" id="msvg" aria-hidden="true"><defs><radialGradient id="cg"><stop offset="0" stop-color="#26341a"/><stop offset=".6" stop-color="#171f12"/><stop offset="1" stop-color="#0E0D0C"/></radialGradient></defs><g id="mg"><g id="mn"></g><circle r="14" fill="url(#cg)" stroke="#b5e266" stroke-width="1.5" vector-effect="non-scaling-stroke"/></g></svg>
+ <div class="scene" id="s1"><div class="wrap">
+  <div><span class="num">1</span><h3>Many resources, one session.</h3><p>Read a chapter, watch a lecture, open the slides. Dendrite folds all of them into the same notes instead of making you start a new page for each.</p></div>
+  <div class="vis" id="vis1"><div class="nt mnote" id="mnote"><div class="tags"><span class="tg">Game Theory</span><span class="tg m">Overview</span></div><h4>Game theory</h4><ul><li>Finite games have a finite number of players and options, and cannot go on forever.</li><li>Cooperative games allow binding agreements; noncooperative games do not.</li><li>A Nash equilibrium is a set of strategies no player gains by changing alone.</li></ul><div class="ft"><i>✧ Game theory</i><u>from a video, a PDF and an article</u></div></div></div>
+ </div></div>
+ <div class="scene" id="s2"><div class="wrap">
+  <div><span class="num">2</span><h3>Meet Mote, your desktop companion.</h3><p>Mote sits on your screen while you read and watch, following along without getting in the way. Pause or stop a session right from Mote.</p><div class="ctl"><button id="bp">Pause</button><button id="bs">Stop</button></div></div>
+  <div><div class="slot" id="slot2"><div class="bub" id="bub">Hi! I’m awake and following your curiosity ✦</div></div></div>
+ </div></div>
+ <div class="scene" id="s3"><div class="wrap">
+  <div><span class="num">3</span><h3>Ask right there. Keep what matters.</h3><p>Stuck on a line? Ask on the spot, then highlight the answer, annotate it, or add it straight to your notes.</p></div>
+  <div class="ask" aria-label="Sample question, answer and note">
+   <div class="q" id="q"></div>
+   <div class="ans"><div class="slot sm" id="slot3"></div><div class="at" id="at"><span id="a"></span></div></div>
+   <div class="tb" id="tb"><b>Highlight</b><b>Annotate</b><b>Add to notes</b><span class="an" id="an">✎ Compare with noncooperative games</span></div>
+   <div class="nt" id="added"><div class="tags"><span class="tg">Game Theory</span><span class="tg m">Cooperative games</span></div><ul><li class="hl">Players can communicate and make binding agreements, like a salesperson and customer signing a contract.</li></ul></div>
+  </div>
+ </div></div>
+ <div class="scene" id="s4"><div class="wrap">
+  <div><span class="num">4</span><h3>Notes and a mind map, building in the background.</h3><p>You keep reading. Dendrite links topics across your sources and subjects as you go.</p></div><div></div>
+ </div></div>
+ <div class="mote" id="mote"><div class="mb"></div><i class="e"></i><i class="e r"></i><i class="ck"></i><i class="ck r"></i></div>
+ <div class="fin" id="fin"><h2>Hear it from people who study with it.</h2></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <h2 class="fbh">Feedback</h2>
+ <div class="fb"><div><b>Placeholder</b>First real quote from a tester goes here.</div><div><b>Placeholder</b>Second real quote from a tester goes here.</div><div><b>Placeholder</b>Third real quote from a tester goes here.</div></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap faq">
+ <h2>Questions</h2>
+ <div style="margin-top:28px">
+ <details><summary>Is Dendrite another notebook?</summary><p>No. It isn’t meant to replace your study tools. It fits into how you already study, without interrupting your flow.</p></details>
+ <details><summary>Can I use more than one resource at a time?</summary><p>Yes. Sources from one study session end up in the same notes, linked by topic.</p></details>
+ <details><summary>What does the mind map do?</summary><p>It grows as you read, connecting topics that show up across different sources and subjects.</p></details>
+ <details><summary>How do I get started?</summary><p>Select Try Dendrite, or log in if you already have an account.</p></details>
+ </div>
+</div></section>
+
+<section class="end"><div class="wrap"><h2>Start your first session.</h2><div class="row"><a class="btn" href="#try">Try Dendrite</a><a class="lnk" href="#login">Log in</a></div></div></section>
+</main>
+<footer><div class="wrap">Dendrite, built by team big hero 6 for HackCBS.</div></footer>
+<script>
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms)),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function typeTo(el,t,sp=24){if(RM){el.textContent=t;return}for(const c of t){el.textContent+=c;await sleep(sp)}}
+function once(el,fn){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();fn()}},{threshold:.4}).observe(el)}
+/* hero */
+(()=>{
+ const ln=c=>`<i class="ln ${c||''}"></i>`;
+ const R=[['youtube.com/watch','v','<div class="play"></div><div class="prog"></div>'],
+ ['game-theory.pdf','p',ln()+ln('h')+ln()+ln('s')+ln()],
+ ['britannica.com/game-theory','a','<b class="hd"></b>'+ln()+ln()+ln('s')+ln()],
+ ['lecture4.pptx','s','<b class="hd"></b><div class="bl">'+ln('s')+ln('s')+ln('s')+'</div>'],
+ ['scan_0412.jpg','w','<svg viewBox="0 0 160 90"><g fill="none" stroke="#3b3a55" stroke-width="1.6" stroke-linecap="round"><path d="M8 18q8-10 16 0t16 0t16 0t16 0t16 0t16 0t16 0"/><path d="M8 40q8-10 16 0t16 0t16 0t16 0t16 0"/><path d="M8 62q8-10 16 0t16 0t16 0"/></g></svg>'],
+ ['Textbook, chapter 5','t','<div class="pm"><b>3,3</b><b>0,5</b><b>5,0</b><b>1,1</b></div>'+ln()+ln('s')]];
+ const card=window.CARD=(i,c)=>`<div class="res ${c||''}"><div class="bar"><i></i><i></i><i></i><span>${R[i][0]}</span></div><div class="bd ${R[i][1]}">${R[i][2]}</div></div>`;
+ $('#orb').innerHTML=R.map((_,i)=>card(i,'o')).join('');
+ let w='';for(let c=0;c<6;c++){w+='<div class="wc">';for(let r=0;r<5;r++)w+=card((c*5+r*2)%6);w+='</div>'}
+ $('#wall').innerHTML=w;
+ const thr=$('#thr');thr.innerHTML=R.map(()=>'<line stroke="#b5e266" stroke-width="1" stroke-dasharray="2 5"/>').join('');
+ const cards=[...document.querySelectorAll('#orb .res')],lines=[...thr.children];
+
+ const fast=async(el,t)=>{if(RM){el.textContent=t;return}for(let i=0;i<t.length;i+=2){el.textContent=t.slice(0,i+2);await sleep(6)}};
+ const NT=[{t:'Game Theory',s:'Finite games',h:'Finite Games',b:['A game is finite if each player has a finite number of options, the number of players is finite, and the game cannot continue indefinitely.','Chess, checkers, poker, and most parlour games are classified as finite games.'],e:'Chess, checkers, and poker are cited as examples of finite games.',f:'Finite game',u:'Game theory | Definition, Facts, & Examples | Britannica'},
+ {t:'Game Theory',s:'Cooperative games',up:1,h:'Cooperative games',hl:[1,2],b:['Variable-sum games are distinguished as cooperative or noncooperative based on whether players can make binding agreements.','In cooperative games, players can communicate and enter into enforceable contracts, such as an automobile salesperson and customer.','In noncooperative games, players may communicate but cannot make binding agreements, such as independent bidding at an auction.'],e:'An automobile salesperson and customer signing a contract is a cooperative game.',f:'Cooperative games',u:'5 types of games in game theory | UBS'},
+ {t:'Game Theory',s:'Zero-sum games',h:'Zero-sum games',b:['In a zero-sum game, one player’s gain is exactly another player’s loss.','Total payoffs always add up to zero, so there is nothing to share.'],e:'In chess, a win for one side is a loss for the other.',f:'Zero-sum game',u:'Lecture 4 slides'},
+ {t:'Game Theory',s:'Nash equilibrium',h:'Nash equilibrium',b:['A Nash equilibrium is a set of strategies where no player gains by changing theirs alone.','A game can have more than one equilibrium, or none in pure strategies.'],e:'In the prisoner’s dilemma, both players defecting is a Nash equilibrium.',f:'Nash equilibrium',u:'game-theory.pdf'}];
+ const hn=$('#hnotes'),mk=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
+ (async()=>{do{
+  hn.innerHTML='';
+  for(const n of NT){
+   const c=mk('div','nt'),tg=mk('div','tags'),h=mk('h4'),ul=mk('ul'),ex=mk('div','ex'),ft=mk('div','ft');
+   tg.innerHTML=`<span class="tg">${n.t}</span><span class="tg m">${n.s}</span>`+(n.up?'<span class="tg l">Updated · +3</span>':'');
+   c.append(tg,h,ul);hn.append(c);await fast(h,n.h);
+   for(let i=0;i<n.b.length;i++){const li=mk('li');if(n.hl&&n.hl.includes(i))li.className='hl';ul.append(li);await fast(li,n.b[i])}
+   ex.innerHTML='<b>Example:</b> <span></span>';c.append(ex);await fast(ex.lastChild,n.e);
+   ft.innerHTML=`<i>✧ ${n.f}</i><u>${n.u}</u>`;c.append(ft);await sleep(RM?0:200);
+  }
+  await sleep(2600);
+ }while(!RM)})();
+ /* scroll: notes become the core, sources revolve, then the wall emerges */
+ const glow=$('#glow'),sec=$('#orbit'),stage=sec.querySelector('.stage'),panel=$('#panel'),hx=$('#hx'),cap=$('#cap'),cnt=$('#cnt'),wall=$('#wall'),pn=$('#pn');
+ const cl=v=>Math.min(1,Math.max(0,v)),ez=t=>t*t*(3-2*t);let W=1,H=1,P0={x:0,y:0};
+ function measure(){panel.style.transform='none';const r=panel.getBoundingClientRect(),st=stage.getBoundingClientRect();W=st.width;H=st.height;P0={x:r.left+r.width/2-st.left,y:r.top+r.height/2-st.top};on()}
+ function on(){
+  const r=sec.getBoundingClientRect(),p=cl(-r.top/(sec.offsetHeight-innerHeight));
+  const t=ez(cl((p-.08)/.2)),e=ez(cl((p-.2)/.3)),x=ez(cl((p-.7)/.18));
+  panel.style.transform=`translate(${(W/2-P0.x)*t}px,${(H*.44-P0.y)*t}px) scale(${1-.7*t})`;
+  panel.style.opacity=1-x;
+  hx.style.opacity=cl(1-t*1.6);hx.style.pointerEvents=t>.4?'none':'';
+  const Rx=Math.min(W*.4,470)*(1+x*1.6),Ry=Math.min(H*.27,250)*(1+x*1.6),a0=p*Math.PI*1.1;
+  cards.forEach((c,i)=>{
+   const a=a0+i*Math.PI/3,px=Math.cos(a)*Rx*e,py=Math.sin(a)*Ry*e,z=Math.sin(a);
+   c.style.transform=`translate(${px}px,${py}px) translate(-50%,-50%) scale(${(.4+.6*e)*(.92+.08*z)*(1-.3*x)})`;
+   c.style.opacity=e*(1-x);c.style.zIndex=10+Math.round(z*5);
+   const l=lines[i];l.setAttribute('x1',W/2);l.setAttribute('y1',H*.44);l.setAttribute('x2',W/2+px);l.setAttribute('y2',H*.44+py);l.style.opacity=e*(1-x)*.6;
+  });
+  cnt.textContent=Math.round(e*6);
+  cap.style.opacity=cl((p-.4)/.08)*(1-cl((p-.68)/.08));
+  wall.style.opacity=x*.34;wall.style.transform=`scale(${.5+.5*x})`;
+  pn.style.opacity=cl((p-.82)/.1);glow.style.opacity=1-.5*t-.5*x;
+ }
+ addEventListener('scroll',on,{passive:true});addEventListener('resize',measure);addEventListener('load',measure);
+ if(document.fonts)document.fonts.ready.then(measure);measure();
+})();
+/* pointers */
+(()=>{
+ const sec=$('#pts'),st=sec.querySelector('.stage'),S=[1,2,3,4].map(i=>$('#s'+i)),mote=$('#mote'),vis=$('#vis1'),mnote=$('#mnote'),map=$('#msvg'),mg=$('#mg'),mn=$('#mn'),fin=$('#fin');
+ vis.insertAdjacentHTML('afterbegin',[0,1,2].map(i=>`<div class="win">${CARD(i)}</div>`).join(''));
+ const wins=[...vis.querySelectorAll('.win')];
+ const N=[["Finite games",-165,-95],["Cooperative games",170,-85],["Nash equilibrium",195,65],["Zero-sum",-15,160],["Payoff matrix",-200,45],["Non-cooperative",75,-175],["Prisoner’s dilemma",-95,-190]],X=[[0,4],[1,2],[2,3],[3,4],[5,1],[6,0]];
+ let h='';
+ N.forEach(n=>h+=`<line x1="0" y1="0" x2="${n[1]}" y2="${n[2]}" stroke="#3a352f" vector-effect="non-scaling-stroke"/>`);
+ X.forEach(x=>h+=`<line x1="${N[x[0]][1]}" y1="${N[x[0]][2]}" x2="${N[x[1]][1]}" y2="${N[x[1]][2]}" stroke="#2a2622" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/>`);
+ N.forEach(n=>h+=`<circle cx="${n[1]}" cy="${n[2]}" r="7" fill="#171513" stroke="#b5e266" vector-effect="non-scaling-stroke"/><text x="${n[1]}" y="${n[2]+24}">${n[0]}</text>`);
+ mn.innerHTML=h+'<text x="0" y="-28">Game theory</text>';
+ /* Mote controls */
+ const bub=$('#bub'),bp=$('#bp'),bs=$('#bs'),msg=['Hi! I’m awake and following your curiosity ✦','Mote is resting…','Session stopped.'];let state=0;
+ const set=v=>{state=v;mote.classList.toggle('rest',v>0);bub.textContent=msg[v];bp.textContent=v?'Resume':'Pause'};
+ bp.onclick=()=>set(state?0:1);bs.onclick=()=>set(2);
+ /* ask, highlight, annotate, add to notes */
+ const tbb=[...document.querySelectorAll('#tb b')],QT='What makes a game cooperative?',AT='Players can communicate and make binding agreements, like a salesperson and customer signing a contract.';
+ function ask(p){
+  const a=Math.min(1,Math.max(0,(p-.5)/.13)),n=(s,f)=>s.slice(0,Math.round(s.length*Math.min(1,Math.max(0,f))));
+  $('#q').textContent=n(QT,a/.15);
+  mote.classList.toggle('think',a>.15&&a<.25);
+  $('#a').textContent=n(AT,(a-.25)/.4);
+  $('#tb').classList.toggle('on',a>.7);tbb[0].classList.toggle('p',a>.7);$('#at').classList.toggle('hl',a>.7);
+  $('#an').classList.toggle('on',a>.8);tbb[1].classList.toggle('p',a>.8);
+  tbb[2].classList.toggle('p',a>.9);$('#added').classList.toggle('on',a>.9);
+ }
+ /* scroll */
+ const cl=v=>Math.min(1,Math.max(0,v)),ez=t=>t*t*(3-2*t),lp=(a,b,t)=>a+(b-a)*t;
+ let W=1,H=1,M2={x:0,y:0,w:150},M3={x:0,y:0,w:44},C0={x:0,y:0},vf=1;
+ function measure(){
+  S.forEach(e=>e.style.transform='none');
+  const sr=st.getBoundingClientRect(),c=e=>{const r=e.getBoundingClientRect();return{x:r.left+r.width/2-sr.left,y:r.top+r.height/2-sr.top,w:r.width}};
+  W=sr.width;H=sr.height;M2=c($('#slot2'));M3=c($('#slot3'));C0=W>820?{x:W*.72,y:H*.5}:{x:W/2,y:H*.68};vf=vis.offsetWidth<400?.6:1;on();
+ }
+ const sc=(e,en,ex)=>{e.style.opacity=en*(1-ex);e.style.transform=`translateX(${(1-en)*70-ex*70}px)`;e.classList.toggle('on',en*(1-ex)>.5)};
+ function on(){
+  const r=sec.getBoundingClientRect(),p=cl(-r.top/(sec.offsetHeight-innerHeight));
+  const x1=ez(cl((p-.22)/.05)),e2=ez(cl((p-.24)/.05)),x2=ez(cl((p-.44)/.05)),e3=ez(cl((p-.46)/.05)),x3=ez(cl((p-.66)/.05)),e4=ez(cl((p-.68)/.05));
+  const m=cl((p-.74)/.26);
+  sc(S[0],1,x1);sc(S[1],e2,x2);sc(S[2],e3,x3);sc(S[3],e4,0);S[3].style.opacity=e4*cl(1-m/.18);
+  /* windows fly in with the scroll, then merge into one note */
+  const q=cl(p/.2),mgv=ez(cl((q-.72)/.28));
+  wins.forEach((w,i)=>{const en=ez(cl((q-.05-i*.2)/.25)),rx=[-110,70,-80][i]*vf,ry=[-120,-10,110][i]*vf;
+   w.style.transform=`translate(${(1-en)*320*vf+rx*(1-mgv)}px,${(1-en)*160*vf+ry*(1-mgv)}px) translate(-50%,-50%) scale(${1-.25*mgv})`;w.style.opacity=en*(1-mgv)});
+  mnote.style.opacity=mgv;mnote.style.transform=`translate(-50%,-50%) scale(${.9+.1*mgv})`;
+  /* Mote: appears from the note, travels into the ask card, then into the mind-map core */
+  const t23=ez(cl((p-.44)/.07)),t34=ez(cl((p-.66)/.07)),L=p>.55?[M3,C0,t34]:[M2,M3,t23];
+  const mx=lp(L[0].x,L[1].x,L[2]),my=lp(L[0].y,L[1].y,L[2]),mw=lp(L[0].w||24,L[1].w||24,L[2])*(p<.3?e2:1);
+  mote.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%) scale(${mw/150})`;
+  mote.style.opacity=p<.4?e2:1-ez(cl((p-.7)/.04));
+  ask(p);
+  /* mind map: off-centre, then zoom into the core while it drifts to the middle */
+  map.style.opacity=e4;
+  const k=Math.min(1,W/540),cx=lp(C0.x,W/2,ez(m)),cy=lp(C0.y,H/2,ez(m));
+  mg.setAttribute('transform',`translate(${cx} ${cy}) scale(${k*(1+90*m*m)})`);
+  mn.style.opacity=cl(1-m/.3);
+  const f=cl((m-.72)/.2);fin.style.opacity=f;fin.style.transform=`translateY(-50%) scale(${.92+.08*f})`;
+ }
+ addEventListener('scroll',on,{passive:true});addEventListener('resize',measure);addEventListener('load',measure);
+ if(document.fonts)document.fonts.ready.then(measure);measure();
+})();
+</script>
+</body>
+</html>
