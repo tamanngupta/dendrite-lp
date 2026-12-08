@@ -132,8 +132,7 @@ header nav{display:flex;align-items:center;gap:.6rem}header .btn{padding:.5rem 1
 .fin h2{font-size:clamp(2.2rem,6vw,4.6rem)}
 @media(max-width:820px){.scene{align-items:flex-start;padding-top:80px}.scene .wrap{grid-template-columns:1fr;gap:16px}.scene h3{font-size:1.7rem}.vis{height:300px}.win{--w:170px}.slot{width:110px;height:103px}.ask{padding:16px}.ctl{margin-top:1rem}}
 .tgl{background:none;border:1px solid var(--ln);color:var(--tx);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:border-color .2s}.tgl:hover{border-color:var(--ac)}
-:root[data-theme="light"] .tgl .m{display:none}:root:not([data-theme="light"]) .tgl .s{display:none}
-/* feedback + faq */
+:root[data-theme="light"] .tgl .s{display:none}:root:not([data-theme="light"]) .tgl .m{display:none}/* feedback + faq */
 .fb{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
 .fb div{border:1px dashed var(--ln);border-radius:14px;padding:22px;color:var(--mu);min-height:150px}
 .fb b{display:block;font-weight:500;color:var(--ac);font-size:.8rem;margin-bottom:.6rem}
@@ -153,6 +152,45 @@ footer{padding:28px 0 40px;color:var(--mu);font-size:.9rem;border-top:1px solid 
 .hero .wrap,.cont .wrap,.pt .wrap{grid-template-columns:1fr;gap:36px}
 .sec{padding:90px 0}.pt{padding:80px 0}.fb{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:820px){
+ .hero .wrap,.scene .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap>*,.scene .wrap>*{min-width:0}
+ .nt .ft{min-width:0}
+}
+/* notes panel: let columns shrink and long source links truncate */
+#hnotes{grid-template-columns:minmax(0,1fr)}
+.nt{min-width:0}
+.nt .ft i{flex:none}
+.nt .ft u{flex:1 1 0;min-width:0;text-align:right}
+
+/* mobile: make the pinned scenes fit on one screen */
+@media(max-width:820px){
+ .scene{padding-top:76px}
+ .scene .num{margin-bottom:.5rem}
+ #s3 h3{font-size:1.5rem}
+ .ask{gap:10px;padding:14px}
+ .q{padding:.5rem .8rem;min-height:2.4rem;font-size:.9rem}
+ .at{font-size:.88rem;line-height:1.45;min-height:0}
+ #added{padding:10px 12px}
+ #added .tags{margin-bottom:4px}
+}
+
+@media(max-width:820px){
+ #s2 .slot{margin-top:84px}  /* leaves room for Mote's bubble so it doesn't cover the buttons */
+ .at{min-height:6rem}        /* reserves space for the typed answer so the scene doesn't jump */
+}
+header .btn,header .lnk,.logo{white-space:nowrap}
+header nav{flex-shrink:0}
+@media(max-width:480px){
+ header nav{gap:.25rem}
+ header .btn{padding:.45rem .9rem;font-size:.85rem}
+ header .lnk{padding:.5rem .35rem;font-size:.9rem}
+ .tgl{width:32px;height:32px}
+ .logo{font-size:1.1rem}
+}
+@media(max-width:380px){
+ header .lnk{display:none}
+}
 </style>
 </head>
 <body>
