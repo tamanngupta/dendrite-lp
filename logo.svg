@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 384" role="img" aria-label="Dendrite">
+  <rect width="384" height="384" rx="84" fill="#B5E266"/>
+  <g fill="none" stroke="#15181A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M178 172 141 128 132 72M141 128 97 112"/>
+    <path d="M206 172 256 118 266 58M256 118 321 92"/>
+    <path d="M216 197 286 207 341 186M286 207 322 251"/>
+    <path d="M168 197 108 205 67 241"/>
+    <path d="M192 218 198 265 147 301M198 265 236 295"/>
+  </g>
+  <g fill="#15181A">
+    <circle cx="132" cy="72" r="12"/><circle cx="97" cy="112" r="13"/>
+    <circle cx="266" cy="58" r="12"/><circle cx="321" cy="92" r="15"/>
+    <circle cx="341" cy="186" r="13"/><circle cx="322" cy="251" r="12"/>
+    <circle cx="67" cy="241" r="13"/>
+    <circle cx="147" cy="301" r="12"/><circle cx="236" cy="295" r="13"/>
+    <path d="M192 156 221.4 173v34L192 224l-29.4-17v-34z"/>
+  </g>
+  <circle cx="192" cy="190" r="9" fill="#B5E266"/>
+</svg>
