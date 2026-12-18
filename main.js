@@ -327,13 +327,13 @@ function cardTexture(kind, title, light = true) {
   if (kind === 'slides') { g.fillStyle = '#202a1d'; g.fillRect(0, 64, W, H - 64); g.fillStyle = '#eef5df'; g.fillText('Named reactions', 40, 128); g.font = '600 26px -apple-system, sans-serif'; ['Aldol', 'Cannizzaro', 'Perkin', 'Claisen-Schmidt'].forEach((r, i) => { g.fillStyle = '#B5E266'; g.beginPath(); g.arc(56, 186 + i * 52, 7, 0, 7); g.fill(); g.fillStyle = '#eef5df'; g.fillText(r, 80, 195 + i * 52); }); }
   if (kind === 'book') { g.fillText('Reactions of carbonyl compounds', 40, 120); for (let i = 0; i < 6; i++) line(40, 160 + i * 36, i === 5 ? 300 : 540); }
   if (kind === 'wiki') { g.fillText('Aldol reaction', 40, 120); line(40, 150, 300, '#c9d6e8'); for (let i = 0; i < 5; i++) line(40, 190 + i * 36, i % 2 ? 470 : 540); }
-  if (kind === 'pset') { g.fillText('DPP 4', 40, 120); g.font = '600 26px -apple-system, sans-serif'; g.fillText('Q4.  Which of these gives Cannizzaro?', 40, 180); line(40, 220, 540); line(40, 254, 420); }
+  if (kind === 'pset') { g.fillText('Problem set 4', 40, 120); g.font = '600 26px -apple-system, sans-serif'; g.fillText('Q4.  Which of these gives Cannizzaro?', 40, 180); line(40, 220, 540); line(40, 254, 420); }
   if (kind === 'doc') { g.fillText('my notes (3)', 40, 120); line(40, 160, 300); line(40, 196, 520); line(40, 232, 200); g.fillStyle = '#d9534f'; g.font = 'italic 26px -apple-system, sans-serif'; g.fillText('??? ask in class', 40, 300); }
   if (kind === 'note') { g.fillStyle = 'rgba(181,226,102,.16)'; g.beginPath(); g.roundRect(40, 96, 130, 36, 18); g.fill(); g.fillStyle = '#B5E266'; g.font = '600 20px -apple-system, sans-serif'; g.fillText(title, 58, 121); g.fillStyle = '#F0EEE5'; g.font = '700 32px -apple-system, sans-serif'; g.fillText('New note', 40, 190); for (let i = 0; i < 3; i++) line(40, 228 + i * 40, i === 2 ? 300 : 520, '#3a3f35'); }
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; return tex;
 }
-const TABS = [['pdf', 'Chemistry Class 12 · Ch. 12.pdf'], ['video', 'Aldol mechanism · lecture'], ['slides', 'Class slides · Named reactions'],
-  ['book', 'Reference book · Carbonyls'], ['wiki', 'encyclopedia · Aldol reaction'], ['pset', 'DPP 4 · Aldehydes.pdf'], ['doc', 'my notes (3).docx']];
+const TABS = [['pdf', 'Organic Chemistry · Ch. 12.pdf'], ['video', 'Aldol mechanism · lecture'], ['slides', 'Class slides · Named reactions'],
+  ['book', 'Reference book · Carbonyls'], ['wiki', 'encyclopedia · Aldol reaction'], ['pset', 'Problem set 4 · Aldehydes.pdf'], ['doc', 'my notes (3).docx']];
 const tabGroup = new THREE.Group(); stage.add(tabGroup);
 const tabGeo = new THREE.PlaneGeometry(2.3, 1.51);
 const tabs = TABS.map(([k, title], i) => {
