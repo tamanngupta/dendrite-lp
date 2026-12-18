@@ -322,18 +322,18 @@ function cardTexture(kind, title, light = true) {
   g.fillStyle = light ? '#5d6056' : '#A4A69C'; g.font = '500 24px -apple-system, Segoe UI, sans-serif'; g.fillText(title, 120, 41);
   const line = (x, y, w, c = '#dcdad0') => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, 14, 7); g.fill(); };
   g.fillStyle = '#1d1f1a'; g.font = '700 30px -apple-system, Segoe UI, sans-serif';
-  if (kind === 'pdf') { g.fillText('7.2 The Fourier transform', 40, 120); g.fillStyle = '#ebe9df'; g.beginPath(); g.roundRect(40, 150, 560, 64, 12); g.fill(); g.fillStyle = '#1d1f1a'; g.font = '28px Menlo, monospace'; g.fillText('F(ω) = ∫ f(t) e^(−iωt) dt', 62, 192); line(40, 250, 540); line(40, 284, 500); line(40, 318, 380); }
+  if (kind === 'pdf') { g.fillText('12.4 Aldol condensation', 40, 120); g.fillStyle = '#ebe9df'; g.beginPath(); g.roundRect(40, 150, 560, 64, 12); g.fill(); g.fillStyle = '#1d1f1a'; g.font = '28px Menlo, monospace'; g.fillText('2 CH₃CHO → CH₃CH(OH)CH₂CHO', 62, 192); line(40, 250, 540); line(40, 284, 500); line(40, 318, 380); }
   if (kind === 'video') { const gr = g.createLinearGradient(0, 64, W, H); gr.addColorStop(0, '#1b2433'); gr.addColorStop(1, '#2c4260'); g.fillStyle = gr; g.fillRect(0, 64, W, H - 64); g.fillStyle = 'rgba(255,255,255,.92)'; g.beginPath(); g.arc(W / 2, 230, 46, 0, 7); g.fill(); g.fillStyle = '#1b2433'; g.beginPath(); g.moveTo(W / 2 - 12, 206); g.lineTo(W / 2 + 22, 230); g.lineTo(W / 2 - 12, 254); g.fill(); g.strokeStyle = 'rgba(124,196,250,.7)'; g.lineWidth = 4; g.beginPath(); for (let x = 30; x < W - 30; x += 4) g.lineTo(x, 345 + Math.sin(x / 18) * 18 * Math.sin(x / 90)); g.stroke(); }
-  if (kind === 'slides') { g.fillStyle = '#202a1d'; g.fillRect(0, 64, W, H - 64); g.fillStyle = '#eef5df'; g.fillText('Frequency domain', 40, 128); [0.3, 0.8, 0.55, 0.95, 0.4, 0.7].forEach((h, i) => { g.fillStyle = '#B5E266'; g.fillRect(50 + i * 92, 370 - h * 190, 62, h * 190); }); }
-  if (kind === 'book') { g.fillText('4.1 Continuous-time transforms', 40, 120); for (let i = 0; i < 6; i++) line(40, 160 + i * 36, i === 5 ? 300 : 540); }
-  if (kind === 'wiki') { g.fillText('Fourier transform', 40, 120); line(40, 150, 300, '#c9d6e8'); for (let i = 0; i < 5; i++) line(40, 190 + i * 36, i % 2 ? 470 : 540); }
-  if (kind === 'pset') { g.fillText('Problem set 3', 40, 120); g.font = '600 26px -apple-system, sans-serif'; g.fillText('Q4.  Find the transform of rect(t).', 40, 180); line(40, 220, 540); line(40, 254, 420); }
+  if (kind === 'slides') { g.fillStyle = '#202a1d'; g.fillRect(0, 64, W, H - 64); g.fillStyle = '#eef5df'; g.fillText('Named reactions', 40, 128); g.font = '600 26px -apple-system, sans-serif'; ['Aldol', 'Cannizzaro', 'Perkin', 'Claisen-Schmidt'].forEach((r, i) => { g.fillStyle = '#B5E266'; g.beginPath(); g.arc(56, 186 + i * 52, 7, 0, 7); g.fill(); g.fillStyle = '#eef5df'; g.fillText(r, 80, 195 + i * 52); }); }
+  if (kind === 'book') { g.fillText('Reactions of carbonyl compounds', 40, 120); for (let i = 0; i < 6; i++) line(40, 160 + i * 36, i === 5 ? 300 : 540); }
+  if (kind === 'wiki') { g.fillText('Aldol reaction', 40, 120); line(40, 150, 300, '#c9d6e8'); for (let i = 0; i < 5; i++) line(40, 190 + i * 36, i % 2 ? 470 : 540); }
+  if (kind === 'pset') { g.fillText('DPP 4', 40, 120); g.font = '600 26px -apple-system, sans-serif'; g.fillText('Q4.  Which of these gives Cannizzaro?', 40, 180); line(40, 220, 540); line(40, 254, 420); }
   if (kind === 'doc') { g.fillText('my notes (3)', 40, 120); line(40, 160, 300); line(40, 196, 520); line(40, 232, 200); g.fillStyle = '#d9534f'; g.font = 'italic 26px -apple-system, sans-serif'; g.fillText('??? ask in class', 40, 300); }
   if (kind === 'note') { g.fillStyle = 'rgba(181,226,102,.16)'; g.beginPath(); g.roundRect(40, 96, 130, 36, 18); g.fill(); g.fillStyle = '#B5E266'; g.font = '600 20px -apple-system, sans-serif'; g.fillText(title, 58, 121); g.fillStyle = '#F0EEE5'; g.font = '700 32px -apple-system, sans-serif'; g.fillText('New note', 40, 190); for (let i = 0; i < 3; i++) line(40, 228 + i * 40, i === 2 ? 300 : 520, '#3a3f35'); }
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; return tex;
 }
-const TABS = [['pdf', 'Lecture 7 · Fourier series.pdf'], ['video', 'Fourier transform, visually'], ['slides', 'EE204 · Week 5 slides'],
-  ['book', 'Signals & Systems · Ch. 4'], ['wiki', 'encyclopedia · Fourier transform'], ['pset', 'Problem set 3.pdf'], ['doc', 'my notes (3).docx']];
+const TABS = [['pdf', 'NCERT Chemistry · Ch. 12.pdf'], ['video', 'Aldol mechanism · lecture'], ['slides', 'Class slides · Named reactions'],
+  ['book', 'Reference book · Carbonyls'], ['wiki', 'encyclopedia · Aldol reaction'], ['pset', 'DPP 4 · Aldehydes.pdf'], ['doc', 'my notes (3).docx']];
 const tabGroup = new THREE.Group(); stage.add(tabGroup);
 const tabGeo = new THREE.PlaneGeometry(2.3, 1.51);
 const tabs = TABS.map(([k, title], i) => {
@@ -357,7 +357,7 @@ function updateTabs(t, mote) {
 }
 
 /* ---- slide 9: notebooks catching the notes Mote tosses ---- */
-const BOOKS = [['Calculus', '#B5E266'], ['Physics', '#7CC4FA'], ['Signals', '#F2A65A']];
+const BOOKS = [['Maths', '#B5E266'], ['Physics', '#7CC4FA'], ['Chemistry', '#F2A65A']];
 const bookGroup = new THREE.Group(); stage.add(bookGroup);
 function coverTexture(name, color) {
   const cv = document.createElement('canvas'); cv.width = 400; cv.height = 540; const g = cv.getContext('2d');
@@ -421,19 +421,19 @@ function updateBooks(t, dt, mote) {
 }
 
 /* ---- slide 10: the concept map ---- */
-const SUBJ = { calc: '#B5E266', phys: '#7CC4FA', sig: '#F2A65A' };
+const SUBJ = { calc: '#B5E266', phys: '#7CC4FA', chem: '#F2A65A' };
 const NODES = [
   ['calc', 'Derivative', 1, [-2.5, 1.0, 0.3]], ['calc', 'Limit', 0, [-3.7, 2.3, -0.6]], ['calc', 'Chain rule', 0, [-3.9, -0.1, 0.9]],
   ['calc', 'Integral', 1, [-1.9, -0.9, -0.6]], ['calc', 'Rate of change', 0, [-1.6, 2.5, 1.0]],
   ['phys', 'Velocity', 1, [2.3, 1.3, -0.3]], ['phys', 'Acceleration', 0, [3.5, 2.5, 0.5]], ['phys', 'Momentum', 0, [4.0, 0.3, -1.1]],
   ['phys', 'Work', 0, [1.3, -0.4, -1.5]], ['phys', 'Simple harmonic motion', 1, [2.8, -1.4, 0.7]],
-  ['sig', 'Fourier transform', 1, [-0.5, -2.5, 1.0]], ['sig', 'Frequency', 0, [0.9, -3.4, 0.2]], ['sig', 'Sine wave', 0, [1.2, -2.0, 1.8]],
-  ['sig', 'Convolution', 0, [-1.9, -3.4, 0.0]],
+  ['chem', 'Aldol condensation', 1, [-0.5, -2.5, 1.0]], ['chem', 'α-Hydrogen', 0, [0.9, -3.4, 0.2]], ['chem', 'Cannizzaro', 0, [2.4, -3.3, 1.0]],
+  ['chem', 'Perkin', 0, [-1.9, -3.4, 0.0]], ['chem', 'Rate of reaction', 0, [-3.0, -2.3, -0.8]],
 ];
 const LINKS = [['Limit', 'Derivative'], ['Derivative', 'Chain rule'], ['Derivative', 'Rate of change'], ['Integral', 'Derivative'],
   ['Velocity', 'Acceleration'], ['Momentum', 'Velocity'], ['Simple harmonic motion', 'Acceleration'], ['Work', 'Momentum'],
-  ['Fourier transform', 'Frequency'], ['Frequency', 'Sine wave'], ['Convolution', 'Fourier transform']];
-const CROSS = [['Derivative', 'Velocity'], ['Rate of change', 'Acceleration'], ['Integral', 'Work'], ['Sine wave', 'Simple harmonic motion'], ['Integral', 'Fourier transform']];
+  ['α-Hydrogen', 'Aldol condensation'], ['Cannizzaro', 'α-Hydrogen'], ['Perkin', 'Aldol condensation']];
+const CROSS = [['Derivative', 'Velocity'], ['Rate of change', 'Acceleration'], ['Integral', 'Work'], ['Rate of change', 'Rate of reaction']];
 const mapGroup = new THREE.Group(); stage.add(mapGroup);
 const mapInner = new THREE.Group(); mapGroup.add(mapInner);
 const labelsEl = $('#labels');
