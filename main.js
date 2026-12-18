@@ -332,7 +332,7 @@ function cardTexture(kind, title, light = true) {
   if (kind === 'note') { g.fillStyle = 'rgba(181,226,102,.16)'; g.beginPath(); g.roundRect(40, 96, 130, 36, 18); g.fill(); g.fillStyle = '#B5E266'; g.font = '600 20px -apple-system, sans-serif'; g.fillText(title, 58, 121); g.fillStyle = '#F0EEE5'; g.font = '700 32px -apple-system, sans-serif'; g.fillText('New note', 40, 190); for (let i = 0; i < 3; i++) line(40, 228 + i * 40, i === 2 ? 300 : 520, '#3a3f35'); }
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; return tex;
 }
-const TABS = [['pdf', 'NCERT Chemistry · Ch. 12.pdf'], ['video', 'Aldol mechanism · lecture'], ['slides', 'Class slides · Named reactions'],
+const TABS = [['pdf', 'Chemistry Class 12 · Ch. 12.pdf'], ['video', 'Aldol mechanism · lecture'], ['slides', 'Class slides · Named reactions'],
   ['book', 'Reference book · Carbonyls'], ['wiki', 'encyclopedia · Aldol reaction'], ['pset', 'DPP 4 · Aldehydes.pdf'], ['doc', 'my notes (3).docx']];
 const tabGroup = new THREE.Group(); stage.add(tabGroup);
 const tabGeo = new THREE.PlaneGeometry(2.3, 1.51);
